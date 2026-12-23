@@ -89,6 +89,7 @@ export function useVuelidate (validations, state, globalConfig = {}) {
       // wrap plain objects in a reactive, so we can track changes if they have computed in them.
       : reactive(validations || {})
 
+    // deep, because a ref is otherwise only tracked when its value is replaced
     watch(validationsWatchTarget, (newValidationRules) => {
       validationResults.value = setValidations({
         validations: newValidationRules,
@@ -99,7 +100,7 @@ export function useVuelidate (validations, state, globalConfig = {}) {
         instance: instance ?? {},
         externalResults: $externalResults
       })
-    }, { immediate: true })
+    }, { immediate: true, deep: true })
   }
 
   if (instance) {
