@@ -43,6 +43,13 @@ describe('email validator', () => {
     expect(email('someõne@gmail.com')).toBe(false)
   })
 
+  it('should not validate unquoted brackets or backslashes', () => {
+    expect(email('some[one@gmail.com')).toBe(false)
+    expect(email('some]one@gmail.com')).toBe(false)
+    expect(email('some\\one@gmail.com')).toBe(false)
+    expect(email('some.[one]@gmail.com')).toBe(false)
+  })
+
   it('should not validate addresses that contain spaces', () => {
     expect(email('someone@gmail.com ')).toBe(false)
     expect(email('someone@gmail.com    ')).toBe(false)
